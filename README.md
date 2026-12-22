@@ -7,20 +7,20 @@
 На ALT Linux p10 готовый скрипт:
 
 ```sh
-curl -fsSL https://sysahelper.github.io/dehelper/install.sh | sudo bash
+curl -fsSL https://sysahelper.github.io/dehelper/install.sh | bash
 ```
 
 Или вручную:
 
 ```sh
 # https-метод для apt (если ещё не установлен)
-sudo apt-get update
-sudo apt-get install -y apt-https
+apt-get update
+apt-get install -y apt-https
 
 # источник dehelper
-echo "rpm https://sysahelper.github.io/dehelper noarch classic" | sudo tee /etc/apt/sources.list.d/dehelper.list
-sudo apt-get update
-sudo apt-get install -y dehelper
+echo "rpm https://sysahelper.github.io/dehelper noarch classic" | tee /etc/apt/sources.list.d/dehelper.list
+apt-get update
+apt-get install -y dehelper
 dehelper list
 ```
 
@@ -37,7 +37,7 @@ dehelper list
 | `dehelper ecorouter render <hq-rtr\|br-rtr>` | вывести готовые CLI-команды |
 | `dehelper ecorouter push <ID> --host HOST [--user USER]` | отправить команды по SSH (пароль интерактивно или через `DEHELPER_SSH_PASSWORD` + `sshpass`) |
 
-Часовой пояс для ALT-машин задаётся при привязке: `sudo dehelper bind isp --timezone Asia/Irkutsk` или `--time Europe/Frankfurt`; без флага ставится `Europe/Moscow`. В CLI-шаблонах EcoRouter стоит `ntp timezone utc+3` (Europe/Moscow) с комментарием, что значение нужно менять под регион демо.
+Часовой пояс для ALT-машин задаётся при привязке: `dehelper bind isp --timezone Asia/Irkutsk` или `--time Europe/Frankfurt`; без флага ставится `Europe/Moscow`. В CLI-шаблонах EcoRouter стоит `ntp timezone utc+3` (Europe/Moscow) с комментарием, что значение нужно менять под регион демо.
 
 ## Содержимое
 
@@ -45,4 +45,4 @@ dehelper list
 - `noarch/RPMS.classic/dehelper-1.0.0-alt1.noarch.rpm`
 - `noarch/base/` — индексы ALT apt (`pkglist.classic`, `pkglist.classic.xz`, `release`, `release.classic`)
 
-SHA-256 пакета: `7049bc8f60df17ae508948ba3f853e232df349138a7658b940d169f55ec113e6`.
+SHA-256 пакета: `363717948a63d82c0c173e28e7c1863918ca97430ff0bf75b2938f0ec9e5ad5b`.
