@@ -1,0 +1,17 @@
+Origin: dehelper
+Label: dehelper
+Suite: dehelper
+Codename: dehelper
+Date: Tue, 22 Dec 2026 17:17:44 +0800
+Architectures: noarch
+Components: classic
+Description: dehelper packages for ALT Linux
+MD5Sum:
+ b438e88136e65e1d67b7b43369b539ac 1115 base/pkglist.classic
+ 6b2f28e532aa33e25bd41c9146d978e9 672 base/pkglist.classic.xz
+ e0f67225fb07ca96ce00bd318c541d32 126 base/release.classic
+BLAKE2b:
+ c0157426c972dbb0d844a768fb9b4e1361ad5adc67d01e223b2e1aad9fc747c9e8dfcd2809075d89e40defb853139b24fb4de63dbf1f3284777972b741a728d0 1115 base/pkglist.classic
+ d7850b106246cee3a2cd85aa82793dc32d1f6d1471ffbd40f53859c50f71fb1ef2487c0e066d2b0bbe71668345eb93becea480ef65c32b5ea17ab0e61c05b988 672 base/pkglist.classic.xz
+ 6b5d5fa4a19be0a4df5bb66356f5f024e1c90f86d4cd81438ef04c9e60e0e6ebfe3c8ccfe685ce0f527e8bfd324a8c05237c4341e7e4c29e644ecfa2188be76b 126 base/release.classic
+
