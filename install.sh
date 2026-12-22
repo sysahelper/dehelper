@@ -12,4 +12,10 @@ echo "rpm ${REPO} noarch classic" \
 apt-get update
 apt-get install -y dehelper
 
+hash -r 2>/dev/null || true
+if ! command -v dehelper >/dev/null 2>&1; then
+    echo "ERROR: dehelper package installed, but command not found" >&2
+    exit 1
+fi
+
 echo "dehelper successfully installed!"
