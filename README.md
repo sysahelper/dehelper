@@ -33,6 +33,7 @@ dehelper list
 | `dehelper list` | список узлов и профилей |
 | `dehelper bind <ID> [--timezone TZ]` | привязать текущую ВМ к профилю (`isp`, `hq-srv`, `hq-cli`, `br-srv`) и сохранить часовой пояс (по умолчанию `Europe/Moscow`; `--time` — синоним `--timezone`) |
 | `dehelper apply [--node ID] [--no-restart]` | применить только профиль текущей ВМ: hostname/FQDN, `/etc/net/ifaces/*`, на ISP — `ip_forward` и NAT в `/etc/sysconfig/iptables` |
+| `dehelper show [--node ID]` | вывести содержимое (`cat`) всех конфигов профиля текущей ВМ: файлы интерфейсов, hostname, sysctl, iptables, sshd, sudoers, BIND, привязку и часовой пояс; отсутствующие файлы помечаются `(missing)` |
 | `dehelper packages [--node ID] [--install]` | проверить пакеты через `rpm -q`; с `--install` — `apt-get update` и `apt-get install -y --no-remove` только недостающих |
 | `dehelper ecorouter render <hq-rtr\|br-rtr>` | вывести готовые CLI-команды |
 | `dehelper ecorouter push <ID> --host HOST [--user USER]` | отправить команды по SSH (пароль интерактивно или через `DEHELPER_SSH_PASSWORD` + `sshpass`) |
@@ -45,4 +46,4 @@ dehelper list
 - `noarch/RPMS.classic/dehelper-1.0.0-alt1.noarch.rpm`
 - `noarch/base/` — индексы ALT apt (`pkglist.classic`, `pkglist.classic.xz`, `release`, `release.classic`)
 
-SHA-256 пакета: `363717948a63d82c0c173e28e7c1863918ca97430ff0bf75b2938f0ec9e5ad5b`.
+SHA-256 пакета: `4370e493faa639da89cb6f5075af2f63c2459c409e06c834cadc2c74450ccacc`.
