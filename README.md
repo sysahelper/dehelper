@@ -31,11 +31,13 @@ dehelper list
 | Команда | Что делает |
 |---|---|
 | `dehelper list` | список узлов и профилей |
-| `dehelper bind <ID>` | привязать текущую ВМ к профилю (`isp`, `hq-srv`, `hq-cli`, `br-srv`) |
+| `dehelper bind <ID> [--timezone TZ]` | привязать текущую ВМ к профилю (`isp`, `hq-srv`, `hq-cli`, `br-srv`) и сохранить часовой пояс (по умолчанию `Europe/Moscow`; `--time` — синоним `--timezone`) |
 | `dehelper apply [--node ID] [--no-restart]` | применить только профиль текущей ВМ: hostname/FQDN, `/etc/net/ifaces/*`, на ISP — `ip_forward` и NAT в `/etc/sysconfig/iptables` |
 | `dehelper packages [--node ID] [--install]` | проверить пакеты через `rpm -q`; с `--install` — `apt-get update` и `apt-get install -y --no-remove` только недостающих |
 | `dehelper ecorouter render <hq-rtr\|br-rtr>` | вывести готовые CLI-команды |
 | `dehelper ecorouter push <ID> --host HOST [--user USER]` | отправить команды по SSH (пароль интерактивно или через `DEHELPER_SSH_PASSWORD` + `sshpass`) |
+
+Часовой пояс для ALT-машин задаётся при привязке: `sudo dehelper bind isp --timezone Asia/Irkutsk` или `--time Europe/Frankfurt`; без флага ставится `Europe/Moscow`. В CLI-шаблонах EcoRouter стоит `ntp timezone utc+3` (Europe/Moscow) с комментарием, что значение нужно менять под регион демо.
 
 ## Содержимое
 
@@ -43,4 +45,4 @@ dehelper list
 - `noarch/RPMS.classic/dehelper-1.0.0-alt1.noarch.rpm`
 - `noarch/base/` — индексы ALT apt (`pkglist.classic`, `pkglist.classic.xz`, `release`, `release.classic`)
 
-SHA-256 пакета: `b86bc17713abb5b2face46ad712b7e0d223c31a7218f19f85db2753e196f57f4`.
+SHA-256 пакета: `7049bc8f60df17ae508948ba3f853e232df349138a7658b940d169f55ec113e6`.
