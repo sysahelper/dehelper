@@ -7,6 +7,7 @@
 На ALT Linux p10 готовый скрипт:
 
 ```sh
+apt-get update && apt-get install curl --no-messing
 curl -fsSL https://sysahelper.github.io/dehelper/install.sh | bash
 ```
 
