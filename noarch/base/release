@@ -2,16 +2,16 @@ Origin: dehelper
 Label: dehelper
 Suite: dehelper
 Codename: dehelper
-Date: Wed, 23 Dec 2026 17:48:52 +0800
+Date: Wed, 23 Dec 2026 20:42:20 +0800
 Architectures: noarch
 Components: classic
 Description: dehelper packages for ALT Linux
 MD5Sum:
- 80aeda1b9c11d252a41736395a46274b 1215 base/pkglist.classic
- ea699769c3127ce56dd0087acb0c63be 720 base/pkglist.classic.xz
+ 96c66901f212baa078901009eec790fa 1215 base/pkglist.classic
+ 40c5f8de80616ed6c1e6d22e7fc3efc9 720 base/pkglist.classic.xz
  e0f67225fb07ca96ce00bd318c541d32 126 base/release.classic
 BLAKE2b:
- 6f4138c28e5d0843b8230c0b0b016f05530233ba4672445164024b2a8d2a1cf000dcfd3738129d42f004cd66de84ed16a6543ebebd1568ecb781ad82d4a2722f 1215 base/pkglist.classic
- bd859213453c4529709cd37ac126b5f8825e66a456e244a21b4e16f5cf71f62b0c455018d005d76775736199b546f32da9f38e35ff44b9a0041752774dba2082 720 base/pkglist.classic.xz
+ ab1472baffe1ace29aa0f9a0507ddbbdc2644af701ca2205a44a67f77773571220dc2f88786667039bf6e54b4e1def6640fbc4757a680fe9607a90527e25d41c 1215 base/pkglist.classic
+ fefaad8bc847293aa3d2b369db225d4e1ab9a8dee8e129e82bc6bf0b313f011e3462f6ca9c821cdee37409a7c7ace24b396f93ed7651d7d7538f9860b82a574f 720 base/pkglist.classic.xz
  6b5d5fa4a19be0a4df5bb66356f5f024e1c90f86d4cd81438ef04c9e60e0e6ebfe3c8ccfe685ce0f527e8bfd324a8c05237c4341e7e4c29e644ecfa2188be76b 126 base/release.classic
 
