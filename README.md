@@ -39,13 +39,14 @@ dehelper list
 | `dehelper packages [--node ID] [--install]` | проверить пакеты через `rpm -q`; с `--install` — `apt-get update` и `apt-get install -y --no-remove` только недостающих |
 | `dehelper ecorouter render <hq-rtr\|br-rtr> [Np]` | вывести готовые CLI-команды целиком или только шаг `Np` (`1p`, `2p`, `3p`, …) |
 | `dehelper ecorouter push <ID> --host HOST [--user USER]` | отправить команды по SSH (пароль интерактивно или через `DEHELPER_SSH_PASSWORD` + `sshpass`) |
+| `dehelper deploy <ID> [--host HOST] [--user USER] [--port PORT] [--no-restart]` | одна команда для любой машины: для роутеров рендерит CLI и отправляет по SSH, для ALT-машин копирует dehelper и выполняет `apply --node ID` на удалённой машине (по умолчанию `sshuser`/2026 для `hq-srv`/`br-srv`, `root`/22 для `isp`/`hq-cli`, для роутеров `admin`/22; без `--host` берётся FQDN из профиля; пароль SSH интерактивно или через `DEHELPER_SSH_PASSWORD` + `sshpass`) |
 
 Часовой пояс для ALT-машин задаётся при привязке: `dehelper bind isp --timezone Europe/Moscow` или `--time Europe/Frankfurt`; без флага ставится `Asia/Irkutsk` (UTC+8). В CLI-шаблонах EcoRouter стоит `ntp timezone utc+8` (Asia/Irkutsk) с комментарием, что значение можно поменять под другой регион. `dehelper ecorouter render hq-rtr 1p` (или `2p`, `3p`, …; для BR-RTR до `13p`, для HQ-RTR до `14p`) выводит только соответствующий шаг шаблона — удобно для консоли Proxmox. На HQ-CLI модуль 2 включает статический адрес `192.168.200.2/24` с DNS `192.168.0.2` (BR-SRV), чтобы работал ввод в домен; для DHCP поменяйте профиль `hq-cli.conf` и DNS на HQ-RTR.
 
 ## Содержимое
 
 - `install.sh` — скрипт подключения репозитория и установки пакета
-- `noarch/RPMS.classic/dehelper-1.0.0-alt1.noarch.rpm`
+- `noarch/RPMS.classic/dehelper-1.0.0-alt2.noarch.rpm`
 - `noarch/base/` — индексы ALT apt (`pkglist.classic`, `pkglist.classic.xz`, `release`, `release.classic`)
 
-SHA-256 пакета: `60f15bc026ac14d3a3c43e56260deb4c550d05dca92866c9d024a4fc4e47adc9`.
+SHA-256 пакета: `da69f3df81f744f7569522e0adf53d225bb175727b3f0519a48432f64c0b28c1`.
