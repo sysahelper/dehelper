@@ -42,17 +42,34 @@ systemctl enable --now bind.service   # только hq-srv
 
 Сначала подними `isp` (Этап 3) — роутеры должны видеть `172.16.1.1` и `172.16.2.1`.
 
-Автоматически по SSH с ALT-контроллера (например, с `isp`):
+**На роутере уже должен работать SSH.** `dehelper deploy` только подключается по SSH и отправляет команды. Он не включает SSH и не создаёт пользователя. Шаблон сам создаёт пользователя `net_admin` с паролем `P@ssw0rd` и адреса `172.16.1.2`/`172.16.2.2`, поэтому на чистом роутере первичную настройку сделай из консоли Proxmox:
+
+```sh
+dehelper ecorouter render hq-rtr    # или br-rtr; вставить целиком в консоль роутера
+```
+
+Проверь SSH с контроллера:
+
+```sh
+ssh -o StrictHostKeyChecking=accept-new net_admin@172.16.1.2
+ssh -o StrictHostKeyChecking=accept-new net_admin@172.16.2.2
+```
+
+Если на роутере другой логин (заводской `admin` или свой), подставь его в `--user`, а адрес — в `--host`.
+
+Автоматически по SSH с ALT-контроллера (например, с `isp`), когда SSH на роутере уже доступен:
 
 ```sh
 apt-get install -y openssh-clients sshpass
-export DEHELPER_SSH_PASSWORD='P@ssw0rd'   # пароль SSH роутера (admin)
+export DEHELPER_SSH_PASSWORD='P@ssw0rd'   # пароль SSH роутера
 
-dehelper deploy hq-rtr --host 172.16.1.2 --user admin --port 22
-dehelper deploy br-rtr --host 172.16.2.2 --user admin --port 22
+dehelper deploy hq-rtr --host 172.16.1.2 --user net_admin --port 22
+dehelper deploy br-rtr --host 172.16.2.2 --user net_admin --port 22
 ```
 
 ## Этап 5. Серверы по SSH (одна команда с контроллера)
+
+Перед первым `deploy` на ALT-ВМ тоже должен работать SSH. На `isp` и `hq-cli` это вход `root` по паролю на порт 22. На `hq-srv`/`br-srv` после `apply` это `sshuser` на порт 2026, а до `apply` — `root` на порт 22. Если вход по паролю `root` запрещён, сначала выполни `dehelper apply` из консоли Proxmox.
 
 С `isp` после настройки роутеров:
 
